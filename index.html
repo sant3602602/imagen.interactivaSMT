@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>El camino de las decisiones humanas</title>
+
+<style>
+body{font-family:Arial;margin:0;background:#f1f5f9;text-align:center;}
+h1{background:#0f172a;color:white;padding:15px;margin:0;}
+.container{position:relative;width:1000px;margin:20px auto;}
+.bg{width:100%;border-radius:15px;}
+
+.point{
+position:absolute;
+background:#ef4444;
+color:white;
+padding:8px 12px;
+border-radius:10px;
+cursor:pointer;
+font-size:14px;
+}
+
+#p1{top:60%; left:15%;}
+#p2{top:40%; left:15%;}
+#p3{top:50%; left:80%;}
+#p4{top:30%; left:80%;}
+#p5{top:10%; left:40%;}
+#p6{top:75%; left:40%;}
+
+.modal{
+display:none;position:fixed;top:0;left:0;width:100%;height:100%;
+background:rgba(0,0,0,0.7);justify-content:center;align-items:center;
+}
+
+.modal-content{
+background:white;padding:20px;border-radius:15px;width:60%;text-align:left;
+}
+
+.close{float:right;cursor:pointer;color:red;font-size:20px;}
+
+.audio-btn{
+margin-top:15px;
+padding:12px 20px;
+background:#16a34a;
+color:white;
+border:none;
+border-radius:10px;
+font-size:16px;
+cursor:pointer;
+}
+
+.video-btn{
+display:inline-block;
+margin-top:10px;
+padding:10px 15px;
+background:#2563eb;
+color:white;
+border-radius:10px;
+text-decoration:none;
+}
+
+footer{margin:40px;font-size:14px;}
+</style>
+</head>
+
+<body>
+
+<h1>El camino de las decisiones humanas</h1>
+
+<button class="audio-btn" onclick="reproducirAudio()">
+🎧 Escuchar reflexión sobre la ética hoy
+</button>
+
+<div class="container">
+
+<img class="bg" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470">
+
+<div id="p1" class="point" onclick="openModal('moral')">MORAL</div>
+<div id="p2" class="point" onclick="openModal('tradicion')">TRADICIÓN</div>
+<div id="p3" class="point" onclick="openModal('etica')">ÉTICA</div>
+<div id="p4" class="point" onclick="openModal('libertad')">LIBERTAD</div>
+<div id="p5" class="point" onclick="openModal('bien')">BIEN VIVIR</div>
+<div id="p6" class="point" onclick="openModal('persona')">SER HUMANO</div>
+
+</div>
+
+<h2>¿Qué representa la imagen?</h2>
+
+<p>
+El camino representa la vida como un proceso de construcción constante.
+No somos algo terminado: nos vamos formando con nuestras decisiones.
+La moral es el punto de partida que recibimos de la sociedad,
+la ética es la capacidad de pensar críticamente ese punto de partida
+y el bien vivir es el horizonte que orienta nuestras acciones.
+</p>
+
+<h2>Video: ¿Para qué sirve la ética? – Adela Cortina</h2>
+
+<iframe width="560" height="315"
+src="https://www.youtube.com/embed/F3LXHC6CMyc"
+allowfullscreen></iframe>
+
+<br>
+
+<a class="video-btn" href="https://www.youtube.com/watch?v=F3LXHC6CMyc" target="_blank">
+Ver video en YouTube
+</a>
+
+<div id="modal" class="modal" onclick="closeModal()">
+<div class="modal-content" onclick="event.stopPropagation()">
+<span class="close" onclick="closeModal()">X</span>
+<div id="modal-text"></div>
+</div>
+</div>
+
+<footer>
+
+<h3>Referencias – Formato Chicago</h3>
+
+Bobadilla González, M. Elementos fundamentales de la ética. UPB, 2025.<br>
+Bobadilla González, M. ¿De qué se ocupa la ética hoy? UPB, 2025.<br>
+Cortina, Adela. ¿Para qué sirve realmente la ética? Paidós, 2013.<br>
+Savater, Fernando. Ética para Amador. Ariel, 1991.<br>
+Cortina, Adela. Ética mínima. Tecnos, 2000.
+
+</footer>
+
+<script>
+
+function reproducirAudio(){
+
+let texto = `
+Hoy la ética es necesaria porque vivimos en una sociedad plural,
+donde ya no existe una única forma de entender lo correcto.
+Por eso no basta con obedecer normas: necesitamos argumentar nuestras decisiones.
+La ética nos permite pasar de actuar por costumbre a actuar por convicción.
+También nos ayuda a construir una convivencia basada en el respeto y la justicia.
+No es un discurso teórico, es una guía para la vida cotidiana:
+en la universidad, en el trabajo, en las relaciones y en la ciudadanía.
+Una sociedad sin ética puede funcionar,
+pero no puede ser justa ni verdaderamente humana.
+`;
+
+let speech = new SpeechSynthesisUtterance(texto);
+speech.lang = "es-ES";
+speech.rate = 0.9;
+speech.pitch = 1;
+
+window.speechSynthesis.speak(speech);
+}
+
+function openModal(topic){
+
+let text={
+
+moral:`La moral es el marco desde el cual comenzamos a actuar sin haberlo elegido.
+Está presente en nuestras primeras ideas de lo bueno y lo malo.
+Hace posible la vida en comunidad, pero cuando se vuelve incuestionable
+puede impedir el desarrollo de una conciencia propia.`,
+
+tradicion:`La tradición mantiene viva la identidad de una cultura,
+pero la ética aparece cuando esa tradición se somete al diálogo y a la crítica.
+No se trata de rechazarla, sino de comprenderla y transformarla cuando no favorece la dignidad humana.`,
+
+etica:`La ética es el ejercicio de pensar nuestra propia vida.
+Es preguntarnos qué tipo de persona queremos ser y qué tipo de sociedad queremos construir.
+Implica argumentar nuestras decisiones y asumir sus consecuencias.`,
+
+libertad:`La libertad no es ausencia de límites, sino capacidad de orientarse por valores.
+Una persona libre no actúa por presión externa,
+sino por convicciones que ha construido a través de la reflexión.`,
+
+bien:`El bien vivir es un proyecto personal y colectivo.
+No se reduce al bienestar individual,
+sino que incluye la justicia, el reconocimiento del otro y la construcción de una sociedad más humana.`,
+
+persona:`El ser humano es un ser en proceso.
+Su identidad no está dada de una vez para siempre,
+sino que se forma mediante hábitos, decisiones y relaciones con los demás.`
+
+};
+
+document.getElementById("modal-text").innerHTML=text[topic];
+document.getElementById("modal").style.display="flex";
+}
+
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
